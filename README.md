@@ -32,7 +32,7 @@ From the root of your Home Assistant repository, ask your agent something like:
 
 > Update the install instructions in this README for the Home Assistant Marketplace.
 
-It has been used on theOrakle/mill#14 (merged), agittins/bermuda#916, nielsfaber/scheduler-component#572, greghesp/ha-bambulab#2453 and Clooos/Bubble-Card#2746.
+It has been used on theOrakle/mill#14 (merged), agittins/bermuda#916, nielsfaber/scheduler-component#572, greghesp/ha-bambulab#2453 (merged) and Clooos/Bubble-Card#2746.
 
 ## License
 
