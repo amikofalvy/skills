@@ -55,7 +55,7 @@ Each fact changes what you write (see step 4):
   - `themes/` → `theme`
   - a `filename` ending in `.jinja` in `hacs.json` → `template`
 - **Catalog membership.** `https://raw.githubusercontent.com/hacs/default/master/<category>` is a JSON array of `owner/repo` strings. Match it case-insensitively. In the catalog, users can find it by searching. Outside it, they add it from a link first.
-- **Collision with a built-in integration** (integrations only). Read `domain` from `custom_components/<domain>/manifest.json`. Then check whether `homeassistant/components/<domain>` exists in `home-assistant/core` (branch `dev`). If it does, installing the custom one replaces the built-in one. The Marketplace then shows *This replaces the built-in {domain} integration* and asks the user to tick *I understand this replaces the built-in integration*. The catalog refuses such repositories, so users always add them from a link.
+- **Collision with a built-in integration** (integrations only). Read `domain` from `custom_components/<domain>/manifest.json`. Then check whether `homeassistant/components/<domain>` exists in `home-assistant/core` (branch `dev`). If it does, installing the custom one replaces the built-in one. The Marketplace then shows *This replaces the built-in {domain} integration* and asks the user to tick *I understand this replaces the built-in integration*. The catalog refuses such repositories, so users always add them from a link. A folder that exists on `dev` but in no release tag yet (check the latest tag too) means the collision is coming, not here: write for today's releases and tell the maintainer in the PR.
 - **Minimum Home Assistant version.** Read `homeassistant` in `hacs.json`. If it is 2026.11 or later, nobody can still be on HACS, so leave the HACS section out entirely. A missing key means no minimum, so keep the section.
 - **`hacs.json` present.** Without it, the Marketplace installs from a link but never updates the item. Add the file, or tell the maintainer it is missing.
 - **Content the Marketplace no longer manages.** It doesn't support AppDaemon apps or `python_scripts`. Say so plainly instead of writing Marketplace steps for them.
@@ -97,12 +97,15 @@ Already installed NAME through HACS? You don't need to do anything. Home Assista
 <!-- ha-marketplace:exclude-end -->
 ````
 
-Keep the README's own heading levels: if its sections are `#`, shift the template's headings up one level to match.
+Fit the template to the README rather than the other way round:
+- **Headings:** keep the README's own levels. If its sections are `#`, shift the template's headings up one level.
+- **Label style:** if the README writes UI labels in italics, backticks or quotes rather than bold, use its style.
+- **Existing structure:** a README that already splits installation into steps or options keeps that skeleton; put the Marketplace steps where its HACS option was.
 
 Why the template looks like this:
 
-- **One button covers every version.** `marketplace_repository` has `legacy_redirect: hacs_repository` in `redirect.json`, so instances on 2026.10 and older receive the HACS redirect and open HACS. Replace an existing `hacs_repository` button with this one rather than adding a second; the old one still works, but its image says HACS. Many old buttons also lack `category=`, which the Marketplace needs to offer an unknown repository as a custom one. If the Marketplace doesn't know the repository and the link names a category, it offers to add it as a custom repository. The category in the link is lowercase.
-- **The exclude markers hide only install content.** From Home Assistant 2026.12, the Marketplace hides everything between the markers on the repository's page, which already has its own **Install** button. GitHub doesn't render the comments, and older versions show the whole README. Keep configuration, usage, updating and removal *outside* the markers, because the people who just selected **Install** need them.
+- **One button covers every version.** `marketplace_repository` has `legacy_redirect: hacs_repository` in `redirect.json`, so instances on 2026.10 and older receive the HACS redirect and open HACS. Replace an existing `hacs_repository` button with this one rather than adding a second; the old one still works, but its image says HACS. Many old buttons also lack `category=` or use HACS's old `frontend` for cards (the Marketplace value is `plugin`), and the Marketplace needs to offer an unknown repository as a custom one. If the Marketplace doesn't know the repository and the link names a category, it offers to add it as a custom repository. The category in the link is lowercase.
+- **The exclude markers hide only install content.** From Home Assistant 2026.12, the Marketplace hides everything between the markers on the repository's page, which already has its own **Install** button. GitHub doesn't render the comments, and older versions show the whole README. Keep configuration, usage, updating and removal *outside* the markers, because the people who just selected **Install** need them. If setup, updating or removal text sits under the install heading, put the start marker *below* that heading, so that text keeps a heading on the Marketplace page. Never put markers inside a list: they end it, and GitHub then renders the rest as a separate list. Formatters such as Prettier want a blank line after the start marker.
 - **The manual-install section, if the README has one,** also goes inside the markers. Note there that a manual install gets no update notifications. A section that Marketplace users need too stays outside, for example adding a card's dashboard resource by hand in YAML mode.
 
 Then fix the rest of the lifecycle, outside the markers. Rewrite the Updating and Removing sections where the README has them, and add them where it gives install steps but no way out:
@@ -151,6 +154,8 @@ A README-only change needs no version bump or release. If the change goes upstre
 
 - In the body, link the contributor docs you followed.
 - List what you verified and what you didn't.
+- Read `CONTRIBUTING.md`, the PR template and any `AGENTS.md` first, and follow them: the base branch, title style, required template sections, AI-disclosure rules. Some repositories accept PRs only for an existing issue; open the issue first there.
+- If the repository generates translated READMEs from the English one (an `i18n/` tool, for example), change only the English README and say why in the PR.
 - Search the repository's issues for install confusion, including complaints about "replaces the core integration" warnings. Say *Fixes* only for an issue the change actually resolves.
 
 ## Traps
